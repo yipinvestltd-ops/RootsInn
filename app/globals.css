@@ -1,0 +1,201 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ivory:     #F7F2EA;
+  --ivory-dk:  #EDE5D8;
+  --charcoal:  #1C1917;
+  --crimson:   #7C2D2D;
+  --crimson-dk:#5E2121;
+  --gold:      #B8892A;
+  --sage:      #4A6741;
+  --espresso:  #2D1F14;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans:  'Jost', system-ui, sans-serif;
+}
+
+/* ── Base ── */
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+  body {
+    background-color: var(--ivory);
+    color: var(--charcoal);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-serif);
+    line-height: 1.15;
+  }
+
+  ::selection { background-color: var(--crimson); color: #fff; }
+  *, *::before, *::after { box-sizing: border-box; }
+  img { max-width: 100%; height: auto; }
+
+  /* Accessible focus */
+  :focus-visible {
+    outline: 2px solid var(--crimson);
+    outline-offset: 3px;
+  }
+}
+
+/* ── Layout helpers ── */
+.container-site {
+  max-width: 80rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+@media (min-width: 640px)  { .container-site { padding-inline: 1.5rem; } }
+@media (min-width: 1024px) { .container-site { padding-inline: 2rem;   } }
+
+.section-pad    { padding-block: clamp(4rem, 8vw, 7rem); }
+.section-pad-sm { padding-block: clamp(3rem, 6vw, 5rem); }
+
+/* ── Brand text ── */
+.eyebrow {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--crimson);
+}
+
+/* ── Buttons ── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--crimson);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.9rem 1.75rem;
+  border: 1.5px solid transparent;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.25s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+.btn-primary:hover  { background-color: var(--crimson-dk); }
+.btn-primary:active { transform: scale(0.97); }
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: var(--charcoal);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.9rem 1.75rem;
+  border: 1.5px solid var(--charcoal);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+.btn-outline:hover  { background-color: var(--charcoal); color: var(--ivory); }
+.btn-outline:active { transform: scale(0.97); }
+
+.btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.9rem 1.75rem;
+  border: 1.5px solid var(--ivory);
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  white-space: nowrap;
+}
+.btn-outline-light:hover  { background-color: var(--ivory); color: var(--charcoal); }
+.btn-outline-light:active { transform: scale(0.97); }
+
+/* ── Scroll reveal ── */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── Utilities ── */
+.scrollbar-hide               { scrollbar-width: none; -ms-overflow-style: none; }
+.scrollbar-hide::-webkit-scrollbar { display: none; }
+.lightbox-open                { overflow: hidden; }
+
+/* ── WhatsApp pulse ── */
+@keyframes wa-pulse {
+  0%   { transform: scale(1);   opacity: 0.55; }
+  100% { transform: scale(1.95); opacity: 0; }
+}
+.wa-pulse-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background-color: #25D366;
+  animation: wa-pulse 2.6s ease-out infinite;
+}
+
+/* ── Sticky booking bar slide ── */
+@keyframes slide-up {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+/* ── Typography scale helpers ── */
+.text-display-xl { font-size: clamp(3rem,   9vw, 6.5rem); line-height: 1.0; letter-spacing: -0.02em; }
+.text-display-lg { font-size: clamp(2.25rem, 5vw, 4rem);   line-height: 1.08; letter-spacing: -0.01em; }
+.text-display-md { font-size: clamp(1.75rem,3.5vw,2.75rem);line-height: 1.15; }
+.text-display-sm { font-size: clamp(1.375rem,2.5vw,1.875rem); line-height: 1.25; }
+
+/* ── Divider rule ── */
+.rule-crimson { width: 2.5rem; height: 2px; background: var(--crimson); }
+
+/* ── Skip nav (accessibility) ── */
+.skip-nav {
+  position: absolute;
+  top: -100%;
+  left: 0;
+  z-index: 999;
+  background: var(--crimson);
+  color: #fff;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  padding: 0.75rem 1.25rem;
+  text-decoration: none;
+}
+.skip-nav:focus {
+  top: 0;
+}
+
+/* ── Image hover zoom (gallery) ── */
+.gallery-thumb {
+  transition: transform 0.45s ease;
+}
+div:hover > .gallery-thumb {
+  transform: scale(1.04);
+}
